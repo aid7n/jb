@@ -20,6 +20,7 @@ const argHandlers: Record<string, Handler> = {
   "--version": { handler: () => jb.InvokeVersionCmd() },
   info: { handler: () => jb.InvokeInfoCmd() },
   install: { handler: () => jb.InvokeBunInstall() },
+  workspaces: { handler: () => jb.InvokeWorkspacesCmd() },
   config: {
     handler: () => jb.InvokeConfigCmd(),
     hidden: yarnArg === DEV_PROMPT,

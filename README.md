@@ -92,6 +92,7 @@ Current support for Yarn commands via JB are as follows:
 | ----------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `yarn install`          | Forwarded to `bun install` with the same arguments                                                              |
 | `yarn info <...>`       | Parses `bun.lock` and outputs the equivalent of `yarn info --all --recursive --json`                            |
+| `yarn workspaces <...>` | Parses `bun.lock` and outputs the equivalent of `yarn workspaces list --json`                                   |
 | `yarn config get <...>` | Returns `{}` - we have no need to adjust Bun's config                                                           |
 | `yarn config set <...>` | Outputs nothing - no output is required on a successful config set                                              |
 | `yarn --version`        | Outputs `3.0.0` by default, overridable by environment variable. JF CLI only requires this to satisfy `>2.4.0`. |
