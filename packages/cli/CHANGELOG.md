@@ -1,5 +1,12 @@
 # @7x/jb
 
+## 1.0.5
+
+### Patch Changes
+
+- Updated dependencies [489c6c2]
+  - @7x/jb-core@1.1.0
+
 ## 1.0.4
 
 ### Patch Changes
