@@ -1,5 +1,11 @@
 # @7x/jb-core
 
+## 1.1.0
+
+### Minor Changes
+
+- 489c6c2: add support for yarn workspaces list command
+
 ## 1.0.4
 
 ### Patch Changes
