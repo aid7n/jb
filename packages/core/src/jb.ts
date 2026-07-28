@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import semver from "semver";
 import { JBParser } from "./parser";
-import type { PackageJson, YarnInfoLine } from "./types";
+import type { PackageJson, YarnInfoLine, YarnWsListLine } from "./types";
 
 export const targetMap = {
   "jb-darwin-arm64": "bun-darwin-arm64",
@@ -122,7 +122,47 @@ export class JB {
   }
 
   /**
+   * intercepts **any** `yarn workspaces <...>` command and outputs the expected JSONL data for jfrog CLI to consume for build info collection
+   * only returns the expected result of `yarn workspaces list --json` and ignores any other workspaces subcommands
+   * @returns void
+   */
+  public async InvokeWorkspacesCmd(): Promise<void> {
+    const parser = new JBParser();
+    const rootDir = path.resolve(Bun.env.TURBO_INVOCATION_DIR ?? process.cwd());
+    const rootPkgLockPath = path.resolve(rootDir, "bun.lock");
+    const yarnWsList: YarnWsListLine[] = [];
+
+    const lockFile = await parser.BunLock(rootPkgLockPath).catch((err) => {
+      throw new Error(
+        `unable to parse bun.lock at path: ${rootPkgLockPath} - ${err.message}`,
+      );
+    });
+    if (!lockFile) {
+      throw new Error(`could not detect lockfile at path: ${rootPkgLockPath}`);
+    }
+
+    for (const [wsName, wsData] of Object.entries(lockFile.workspaces)) {
+      yarnWsList.push({
+        location: wsName === "" ? "." : wsName,
+        name: wsData.name,
+      });
+    }
+
+    this.stdout.write(
+      yarnWsList
+        .sort((a, b) => a.location.localeCompare(b.location))
+        .map((line) => JSON.stringify(line))
+        .join("\n"),
+    );
+
+    this.Log(
+      `intercepted yarn workspaces command successfully - outputted ${yarnWsList.length} lines`,
+    );
+  }
+
+  /**
    * intercepts **any** `yarn info <...>` command and outputs the expected JSONL data for jfrog CLI to consume for build info collection
+   * only returns the expected result of `yarn info --all --recursive --json` and ignores any other info subcommands
    * @returns void
    */
   public async InvokeInfoCmd(): Promise<void> {

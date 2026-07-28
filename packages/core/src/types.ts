@@ -11,6 +11,11 @@ export type YarnInfoLine = {
   };
 };
 
+export type YarnWsListLine = {
+  location: string;
+  name: string;
+};
+
 export interface PackageJson {
   dependencies?: BunPkgsWithVersion;
   devDependencies?: BunPkgsWithVersion;
@@ -85,5 +90,5 @@ export interface BunLock {
 export interface Bunfig {
   install: {
     registry: string | { url: string; token: string };
-  }
+  };
 }
